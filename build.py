@@ -263,6 +263,10 @@ def render_story(i, tz, prefix, lead=False):
       </article>"""
 
 
+# Visitor counter (GoatCounter: privacy-friendly, no cookies). Stats: https://akhilendraverma.goatcounter.com/
+GOATCOUNTER = '<script data-goatcounter="https://akhilendraverma.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+
+
 def page_head(title, prefix, description="", robots=""):
     desc = f'<meta name="description" content="{esc(description)}">\n' if description else ""
     rob = f'<meta name="robots" content="{robots}">\n' if robots else ""
@@ -274,6 +278,7 @@ def page_head(title, prefix, description="", robots=""):
 <title>{esc(title)}</title>
 {desc}{rob}{FONTS}
 <link rel="stylesheet" href="{prefix}style.css">
+{GOATCOUNTER}
 </head>
 <body>
 """
@@ -692,7 +697,7 @@ def render_archive(cfg, dates):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archive: {esc(site['title'])}</title>
 {FONTS}
-<link rel="stylesheet" href="../style.css"></head>
+<link rel="stylesheet" href="../style.css">{GOATCOUNTER}</head>
 <body><header class="masthead"><div class="topline"><span>Archive</span><a href="../index.html">Today's edition</a></div>
 <div class="title-row">{IRELAND_FLAG}<h1><a href="../index.html">{esc(site['title'])}</a></h1>{INDIA_FLAG}</div><p class="tagline">Past editions</p></header>
 <main><ul class="archive">{rows}</ul></main></body></html>
